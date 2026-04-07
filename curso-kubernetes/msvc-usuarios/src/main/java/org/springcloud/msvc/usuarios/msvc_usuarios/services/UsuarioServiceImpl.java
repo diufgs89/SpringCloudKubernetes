@@ -1,0 +1,41 @@
+package org.springcloud.msvc.usuarios.msvc_usuarios.services;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springcloud.msvc.usuarios.msvc_usuarios.models.entity.Usuario;
+import org.springcloud.msvc.usuarios.msvc_usuarios.repositories.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.AutoConfigureOrder;
+import org.springframework.transaction.annotation.Transactional;
+
+public class UsuarioServiceImpl implements UsuarioService {
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Usuario> listar() {
+       return (List<Usuario>) usuarioRepository.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<Usuario> porId(Long id) {
+        return usuarioRepository.findById(id);
+    }
+
+    @Override
+    @Transactional
+    public Usuario guardar(Usuario usuario) {
+        return usuarioRepository.save(usuario);
+    }
+
+    @Override
+    @Transactional
+    public void eliminar(Long id) {
+        usuarioRepository.deleteById(id);
+    }
+
+}
